@@ -74,7 +74,7 @@ Check mode's "AI use recorded by Chrome" reads `optimization_guide.model_executi
 
 ## Reports
 
-- Prebid.js: [prebid/Prebid.js#16395](https://github.com/prebid/Prebid.js/issues/16395). An opt-out, `allowModelDownload: false`, is proposed in [#16404](https://github.com/prebid/Prebid.js/pull/16404). Websites have to choose to use it.
+- Prebid.js: [prebid/Prebid.js#16395](https://github.com/prebid/Prebid.js/issues/16395). An opt-out, `allowModelDownload: false`, was merged on 14 December 2026 in [#16404](https://github.com/prebid/Prebid.js/pull/16404). Websites have to update Prebid.js and choose to use it, so the guard is still needed.
 - Chromium: [issue 592152491](https://issues.chromium.org/issues/592152491), asking Chrome not to let sites start multi-GB downloads without a prompt.
 
 ## License
