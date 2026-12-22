@@ -12,7 +12,31 @@ The author found this through high in-game ping. Ad code on a website was the li
 - Task Manager shows **Background Intelligent Transfer Service** using lots of bandwidth
 - `Get-BitsTransfer` in PowerShell shows **"Chrome Component Updater"** with a size of several GB
 
-## Usage
+## Two editions
+
+![BrowserAI Guard HIGH: the AI brain, locked in a cage](docs/screenshots/guard-high-locked.png)
+
+| | Light | HIGH |
+|---|---|---|
+| Files | `BrowserAI-Guard.ps1` | The ZIP: `BrowserAI-Guard-HIGH.bat`, `BrowserAI-Guard-HIGH.ps1`, `BrowserAI-Guard.ps1` and the `high` folder |
+| Looks | Text in PowerShell | A window with a living picture: an AI brain made only of letters. It turns red and fills up while Chrome downloads the model. After the fix it sits in a cage |
+| Watches | Once, when you run it | Looks again every 8 seconds while the window is open |
+| What it changes | Everything listed below | Exactly the same. HIGH has no copy of the fix: it loads the functions of `BrowserAI-Guard.ps1` and calls them |
+| Admin rights | Start PowerShell as admin | Asked for only when you press **FIX** or **UNDO** |
+
+**HIGH:** [download the ZIP](https://github.com/XJIV/BrowserAI-Guard/releases/latest), extract all of it and double-click `BrowserAI-Guard-HIGH.bat`. Buttons: **FIX**, **UNDO**, **CHECK NOW**, **WHEN WAS THE AI USED?** and, only if a model is on your disk, **DELETE THE AI** (Chrome must be closed).
+
+If your PC already has other Chrome policies (from a school or a company), they are left alone.
+
+Just looking? `BrowserAI-Guard-HIGH.bat -Preview` opens it with made-up data and the buttons off. It changes nothing. Add `-Scenario caught` or `-Scenario fix` to see the other pictures.
+
+The picture is drawn by your graphics card with two small shader files in the `high` folder. You can read them: `scene.hlsl` and `letters.hlsl`. The `.cso` files are the same two files, compiled with `tools/build_shaders.py`. They can only draw. The fonts (VT323 and IBM Plex Mono) come with their own free licences in `high/fonts`.
+
+**MOTION** (top right) switches the picture: **LIVE**, **CALM** (half speed) or **OFF**. It stops when the window is minimized, and goes to sleep 20 seconds after you switch to another program or a game. If Windows animations are turned off, it starts paused. On the author's laptop it uses about 10-15 % of one processor core and 10-15 % of the built-in graphics while the window is in front, and almost nothing when it sleeps. Without a graphics card (some remote desktops and virtual machines) the window works without the picture.
+
+There is no .exe, nothing is downloaded, no window is hidden and no command is encoded.
+
+## Usage (Light)
 
 Download `BrowserAI-Guard.ps1` and read it first. It's short, and you should always read scripts before running them.
 
@@ -64,7 +88,9 @@ After Fix, Chrome shows **"Your browser is managed by your organization"** in it
 | All 10 policies show **OK** in `chrome://policy` | Tested on Chrome 159, Windows 11 Pro, unmanaged home PC |
 | Check mode | Tested |
 | Fix → Undo → Check | Tested on a PC where the policies were already set: Fix backed them up, Undo restored them, Check showed 10 of 10 |
-| Undo on a PC **without** earlier policies (removes the values) | Not tested yet |
+| Undo on a PC **without** earlier policies (removes the values) | Tested on a test registry key, not in Chrome |
+| Fix and Undo on a PC with **other** Chrome policies | Tested on a test registry key. v1.0.1 deleted them, v1.0.2 keeps them |
+| HIGH window | Its logic is tested with made-up data. The checks were run on a real PC |
 | Cancelling a running model download | Not tested yet (no download was running) |
 | **Microsoft Edge** | **Not covered.** Edge has similar features, but nothing here was tested with Edge |
 | Other Chrome channels (Beta, Dev, Canary) and other Chromium browsers | Not covered |

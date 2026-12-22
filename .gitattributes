@@ -1,0 +1,10 @@
+# Windows line endings for the files people start. BrowserAI-Guard.ps1 keeps the line endings it always had.
+BrowserAI-Guard.ps1 -text
+*.bat text eol=crlf
+BrowserAI-Guard-HIGH.ps1 text eol=crlf
+high/*.ps1 text eol=crlf
+tests/*.ps1 text eol=crlf
+*.cso binary
+*.ttf binary
+*.png binary
+*.hlsl text eol=lf

@@ -29,7 +29,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$Version     = '1.0.1'
+$Version     = '1.0.2'
 $PolicyKey   = 'HKLM:\SOFTWARE\Policies\Google\Chrome'
 $BackupDir   = Join-Path $env:ProgramData 'BrowserAI-Guard'
 $BackupFile  = Join-Path $BackupDir 'backup.json'
@@ -149,7 +149,8 @@ function Invoke-Fix {
         Write-Host "Keeping the existing backup at $BackupFile"
     }
 
-    New-Item -Path $PolicyKey -Force | Out-Null
+    # Only when it is missing: -Force on an existing key would delete every other Chrome policy in it.
+    if (-not (Test-Path -LiteralPath $PolicyKey)) { New-Item -Path $PolicyKey -Force | Out-Null }
     foreach ($name in $Policies.Keys) {
         Set-ItemProperty -Path $PolicyKey -Name $name -Value $Policies[$name].Value -Type DWord
         Write-Host ('  set {0,-37} = {1}' -f $name, $Policies[$name].Value)
